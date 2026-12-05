@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusLock — Simple Site Blocker & Focus Timer for Chrome</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #09090b;
+      color: #fafafa;
+      line-height: 1.6;
+      padding: 0 20px;
+    }
+    .wrapper {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 56px 0 80px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 56px;
+      border-bottom: 1px solid #27272a;
+      padding-bottom: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 10px #ef4444;
+    }
+    nav a {
+      color: #a1a1aa;
+      text-decoration: none;
+      font-size: 14px;
+      margin-left: 20px;
+    }
+    nav a:hover {
+      color: #fafafa;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.04em;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+    .hero p {
+      color: #a1a1aa;
+      font-size: 17px;
+      max-width: 580px;
+      margin: 0 auto 28px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: #ef4444;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    .cta-btn:hover {
+      background: #dc2626;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+    .card {
+      background: #141417;
+      border: 1px solid #27272a;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #fafafa;
+    }
+    .card p {
+      font-size: 14px;
+      color: #a1a1aa;
+    }
+    .pricing {
+      background: #141417;
+      border: 1px solid #27272a;
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 56px;
+    }
+    .pricing h2 {
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+    .plan-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .plan-box {
+      background: #09090b;
+      border: 1px solid #27272a;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .plan-box.pro {
+      border-color: #ef4444;
+    }
+    .plan-box h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+    .price {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ef4444;
+      margin-bottom: 12px;
+    }
+    .plan-box ul {
+      padding-left: 18px;
+      color: #d4d4d8;
+      font-size: 14px;
+    }
+    .plan-box li {
+      margin-bottom: 6px;
+    }
+    .policy {
+      border-top: 1px solid #27272a;
+      padding-top: 40px;
+    }
+    .policy h2 {
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+    .policy h3 {
+      font-size: 15px;
+      margin: 18px 0 6px;
+      color: #f4f4f5;
+    }
+    .policy p {
+      font-size: 14px;
+      color: #a1a1aa;
+      margin-bottom: 10px;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid #27272a;
+      font-size: 13px;
+      color: #71717a;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    a {
+      color: #f87171;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <div class="brand">
+        <span class="dot"></span>
+        <span>FocusLock</span>
+      </div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#privacy">Privacy Policy</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="badge">CHROME EXTENSION</span>
+      <h1>Block distractions in one click. Stay locked on your work.</h1>
+      <p>
+        FocusLock is a lightweight Chrome extension that lets you start focused work sessions,
+        block distracting websites, and keep your current goal in sight without clutter.
+      </p>
+      <a href="#pricing" class="cta-btn">Get FocusLock Pro — $9.99</a>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h3>1-Click Quick Suggestions</h3>
+        <p>Block popular distractions like YouTube, TikTok, Instagram, Reddit, or add any custom domain in seconds.</p>
+      </div>
+      <div class="card">
+        <h3>Focused Timer & Goal</h3>
+        <p>Run 25, 45, or 60-minute focus sessions with a clear reminder of what you are working on right now.</p>
+      </div>
+      <div class="card">
+        <h3>Session Discipline</h3>
+        <p>Your blocked list stays locked while a session is active so you stay committed until the timer ends.</p>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <h2>Simple, Transparent Pricing</h2>
+      <div class="plan-row">
+        <div class="plan-box">
+          <h3>Free Plan (after 7-Day Trial)</h3>
+          <div class="price">$0</div>
+          <ul>
+            <li>7-day full Pro trial included on install</li>
+            <li>Up to 3 active blocked websites</li>
+            <li>Edit your blocked list once every 7 days</li>
+            <li>Unlimited focus timer sessions</li>
+          </ul>
+        </div>
+        <div class="plan-box pro">
+          <h3>FocusLock Pro (Lifetime)</h3>
+          <div class="price">$9.99 <span style="font-size:13px;font-weight:400;color:#a1a1aa;">one-time</span></div>
+          <ul>
+            <li>Unlimited blocked websites</li>
+            <li>Edit or update your list anytime</li>
+            <li>Lifetime updates & priority support</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="policy">
+      <h2>Privacy Policy</h2>
+      <p><strong>Effective Date:</strong> December 2026</p>
+      <p>
+        FocusLock is built with privacy first. We do not collect, sell, or share your browsing history
+        or personal activity.
+      </p>
+
+      <h3>1. Data Stored Locally</h3>
+      <p>
+        Your blocked domain list, focus session timer status, session goal text, trial timestamp,
+        and license activation state are stored locally in your browser using <code>chrome.storage.local</code>.
+      </p>
+
+      <h3>2. Website Blocking</h3>
+      <p>
+        Website blocking is performed locally inside your browser using Chrome's declarative network rules.
+        FocusLock does not transmit the URLs you visit to any external server.
+      </p>
+
+      <h3>3. License Verification & Payments</h3>
+      <p>
+        If you choose to upgrade to FocusLock Pro, payments are processed securely by Lemon Squeezy.
+        When you enter a license key in the extension, only the license key is sent to Lemon Squeezy's
+        licensing API to verify activation status.
+      </p>
+
+      <h3>4. Contact & Support</h3>
+      <p>
+        For support, refund requests, or privacy questions, contact us at:
+        <a href="mailto:support@focuslock.app">support@focuslock.app</a>
+      </p>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 FocusLock. All rights reserved.</span>
+      <span>Built for Chrome (Manifest V3)</span>
+    </footer>
+  </div>
+</body>
+</html>
